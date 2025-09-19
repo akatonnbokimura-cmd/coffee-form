@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ドリップパックコーヒー注文フォーム</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Yu Gothic', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f5eb;
+            color: #4a3c2d;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #6b4c35;
+            margin-bottom: 20px;
+            font-size: 28px;
+            border-bottom: 2px solid #d9bca3;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: #8d6e63;
+            margin: 25px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #d9bca3;
+            font-size: 22px;
+        }
+        
+        h3 {
+            color: #6b4c35;
+            margin: 15px 0 10px;
+            font-size: 18px;
+        }
+        
+        .product {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+        }
+        
+        .product-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-right: 15px;
+            background-color: #f0e6d9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #8d6e63;
+            font-size: 12px;
+            text-align: center;
+        }
+        
+        .product-info {
+            flex-grow: 1;
+        }
+        
+        .product-name {
+            font-weight: bold;
+            color: #5d4037;
+            font-size: 18px;
+        }
+        
+        .product-price {
+            color: #8d6e63;
+            margin-top: 5px;
+            font-size: 16px;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+        }
+        
+        .quantity-btn {
+            width: 35px;
+            height: 35px;
+            background: #d9bca3;
+            border: none;
+            border-radius: 4px;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #5d4037;
+        }
+        
+        .quantity-btn:hover {
+            background: #c19a7f;
+        }
+        
+        .quantity {
+            margin: 0 12px;
+            font-size: 20px;
+            min-width: 30px;
+            text-align: center;
+            font-weight: bold;
+            color: #5d4037;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #5d4037;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d9bca3;
+            border-radius: 4px;
+            font-size: 16px;
+            background-color: #fcf9f5;
+        }
+        
+        select {
+            background-color: #fcf9f5;
+            background-image: url('data:image/svg+xml;utf8,<svg fill="%235d4037" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+            background-repeat: no-repeat;
+            background-position-x: 98%;
+            background-position-y: 50%;
+            appearance: none;
+            padding-right: 35px;
+        }
+        
+        .delivery-instruction {
+            color: #8d6e63;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+        
+        .submit-btn {
+            background: #8d6e63;
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            font-size: 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            width: 80%;
+            max-width: 300px;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+        
+        .submit-btn:hover {
+            background: #6b4c35;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .divider {
+            height: 1px;
+            background-color: #d9bca3;
+            margin: 20px 0;
+        }
+        
+        .coffee-icon {
+            font-size: 40px;
+            color: #8d6e63;
+        }
+        
+        @media (max-width: 600px) {
+            .product {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .product-image {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .quantity-control {
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>ドリップパックコーヒー誌</h1>
+    
+    <section>
+        <h2>め合わせセット</h2>
+        
+        <div class="product">
+            <div class="product-image">
+                <div class="coffee-icon">☕</div>
+            </div>
+            <div class="product-info">
+                <div class="product-name">やわらかプレンド珈琲</div>
+                <div class="product-price">￥1,100(税込)</div>
+            </div>
+            <div class="quantity-control">
+                <button class="quantity-btn" onclick="updateQuantity('product1', -1)">－</button>
+                <span class="quantity" id="product1-quantity">0</span>
+                <button class="quantity-btn" onclick="updateQuantity('product1', 1)">＋</button>
+            </div>
+        </div>
+        
+        <div class="product">
+            <div class="product-image">
+                <div class="coffee-icon">🌱</div>
+            </div>
+            <div class="product-info">
+                <div class="product-name">バラエティ珈琲 (５種類) 10袋</div>
+                <div class="product-price">￥1,300(税込)</div>
+            </div>
+            <div class="quantity-control">
+                <button class="quantity-btn" onclick="updateQuantity('product2', -1)">－</button>
+                <span class="quantity" id="product2-quantity">0</span>
+                <button class="quantity-btn" onclick="updateQuantity('product2', 1)">＋</button>
+            </div>
+        </div>
+        
+        <div class="product">
+            <div class="product-image">
+                <div class="coffee-icon">❄️</div>
+            </div>
+            <div class="product-info">
+                <div class="product-name">アイスド珈琲</div>
+                <div class="product-price">￥1,300(税込)</div>
+            </div>
+            <div class="quantity-control">
+                <button class="quantity-btn" onclick="updateQuantity('product3', -1)">－</button>
+                <span class="quantity" id="product3-quantity">0</span>
+                <button class="quantity-btn" onclick="updateQuantity('product3', 1)">＋</button>
+            </div>
+        </div>
+        
+        <div class="product">
+            <div class="product-image">
+                <div class="coffee-icon">✨</div>
+            </div>
+            <div class="product-info">
+                <div class="product-name">やわらか＋バラエティ珈琲</div>
+                <div class="product-price">￥1,200(税込)</div>
+            </div>
+            <div class="quantity-control">
+                <button class="quantity-btn" onclick="updateQuantity('product4', -1)">－</button>
+                <span class="quantity" id="product4-quantity">0</span>
+                <button class="quantity-btn" onclick="updateQuantity('product4', 1)">＋</button>
+            </div>
+        </div>
+        
+        <div class="product">
+            <div class="product-image">
+                <div class="coffee-icon">🔥</div>
+            </div>
+            <div class="product-info">
+                <div class="product-name">やわらか＋アイス珈琲</div>
+                <div class="product-price">￥1,200(税込)</div>
+            </div>
+            <div class="quantity-control">
+                <button class="quantity-btn" onclick="updateQuantity('product5', -1)">－</button>
+                <span class="quantity" id="product5-quantity">0</span>
+                <button class="quantity-btn" onclick="updateQuantity('product5', 1)">＋</button>
+            </div>
+        </div>
+        
+        <div class="product">
+            <div class="product-image">
+                <div class="coffee-icon">🍂</div>
+            </div>
+            <div class="product-info">
+                <div class="product-name">バラエティ＋アイス珈琲</div>
+                <div class="product-price">￥1,300(税込)</div>
+            </div>
+            <div class="quantity-control">
+                <button class="quantity-btn" onclick="updateQuantity('product6', -1)">－</button>
+                <span class="quantity" id="product6-quantity">0</span>
+                <button class="quantity-btn" onclick="updateQuantity('product6', 1)">＋</button>
+            </div>
+        </div>
+    </section>
+    
+    <div class="divider"></div>
+    
+    <section class="section">
+        <h2>お客様情報</h2>
+        
+        <div class="form-group">
+            <label for="name">お名前</label>
+            <input type="text" id="name" value="山田 太郎">
+        </div>
+        
+        <div class="form-group">
+            <label for="email">メールアドレス</label>
+            <input type="email" id="email" value="example@email.com">
+        </div>
+        
+        <div class="form-group">
+            <label for="phone">電話番号</label>
+            <input type="tel" id="phone" value="090-1234-5678">
+        </div>
+        
+        <div class="form-group">
+            <label for="address">住所</label>
+            <input type="text" id="address" value="東京都渋谷区...">
+        </div>
+    </section>
+    
+    <div class="divider"></div>
+    
+    <section class="section">
+        <h2>受け渡し方法</h2>
+        
+        <div class="form-group">
+            <label for="delivery-method">受け渡し方法</label>
+            <select id="delivery-method">
+                <option value="">選択してください</option>
+                <option value="hakobe">はこべ工房</option>
+                <option value="sabou">茶房</option>
+                <option value="haitatsu">配達</option>
+                <option value="haisou">配送</option>
+            </select>
+        </div>
+        
+        <p class="delivery-instruction">受け渡し方法を選択してください。</p>
+        
+        <div class="form-group">
+            <label for="delivery-date">受け渡し日時</label>
+            <input type="text" id="delivery-date" placeholder="mm/dd/yyyy, --:--">
+        </div>
+        
+        <div class="form-group">
+            <label for="comments">質問があればコメントお願いします。</label>
+            <textarea id="comments" rows="4"></textarea>
+        </div>
+    </section>
+    
+    <button class="submit-btn">注文内容を確認 →</button>
+
+    <script>
+        // 商品数量管理
+        const quantities = {
+            product1: 0,
+            product2: 0,
+            product3: 0,
+            product4: 0,
+            product5: 0,
+            product6: 0
+        };
+        
+        function updateQuantity(productId, change) {
+            quantities[productId] += change;
+            
+            // 数量が0未満にならないようにする
+            if (quantities[productId] < 0) {
+                quantities[productId] = 0;
+            }
+            
+            // 表示を更新
+            document.getElementById(`${productId}-quantity`).textContent = quantities[productId];
+        }
+    </script>
+</body>
+</html>
